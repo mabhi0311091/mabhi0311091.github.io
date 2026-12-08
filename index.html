@@ -1,0 +1,1055 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Abhishek Mummidi — Senior Front-End Engineer specializing in React, TypeScript, and interactive workflow platforms.">
+<link rel="icon" href="data:,">
+<title>Abhishek Mummidi — Senior Front-End Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+<style>
+:root{
+  --bg:#04120b; --bg2:#061a10; --panel:#0a2417; --panel2:#0d2c1c;
+  --line:rgba(167,243,192,.22); --line-soft:rgba(167,243,192,.12);
+  --ink:#f2f7f3; --muted:#b9c9be; --faint:#8fa598;
+  --mint:#a7f3c0; --mint-strong:#6ee7a8; --mint-deep:#14532d;
+  --btn:#166b3f;
+  --radius:14px;
+  --max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;background:
+    radial-gradient(1100px 620px at 85% -5%, rgba(34,120,70,.34), transparent 62%),
+    radial-gradient(900px 560px at -10% 32%, rgba(22,90,52,.20), transparent 60%),
+    linear-gradient(180deg,#05160d 0%,var(--bg) 420px);
+  color:var(--ink);
+  font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--mint);color:#06230f}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px}
+:focus-visible{outline:2px solid var(--mint-strong);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.eyebrow{font-family:"JetBrains Mono",monospace;font-size:.78rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--mint);margin:0 0 18px}
+h1,h2,h3{line-height:1.04;letter-spacing:-.03em;margin:0}
+h2{font-size:clamp(2.3rem,5.2vw,4rem);font-weight:800}
+section{padding:104px 0;border-top:1px solid var(--line-soft);scroll-margin-top:76px}
+.lede{color:var(--muted);font-size:1.13rem;max-width:62ch}
+
+/* ---------- Nav ---------- */
+header{position:fixed;inset:0 0 auto 0;z-index:60;background:rgba(4,18,11,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line-soft)}
+.nav{display:flex;align-items:center;gap:28px;height:68px;max-width:var(--max);margin:0 auto;padding:0 24px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;letter-spacing:-.01em;white-space:nowrap;padding:8px 0}
+.badge{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);color:var(--mint);font-family:"JetBrains Mono",monospace;font-size:.8rem;font-weight:600}
+.nav nav{margin-left:auto;display:flex;gap:4px}
+.nav nav a{text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem;padding:10px 11px;border-radius:8px}
+.nav nav a:hover{color:var(--ink)}
+.nav nav a.active{color:var(--mint)}
+.icon-btn{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:11px;background:rgba(13,44,28,.5);flex:none}
+.icon-btn:hover{border-color:var(--mint-strong)}
+.menu-btn{display:none}
+#progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--mint-strong)}
+.mobile-nav{display:none;border-top:1px solid var(--line-soft);padding:10px 24px 18px}
+.mobile-nav a{display:block;padding:12px 4px;text-decoration:none;font-weight:700;color:var(--muted);border-bottom:1px solid var(--line-soft)}
+.mobile-nav a:last-child{border-bottom:0}
+.mobile-nav.open{display:block}
+
+/* ---------- Hero ---------- */
+.hero{padding:168px 0 0;border-top:0}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(3.4rem,8.4vw,7rem);font-weight:800;letter-spacing:-.045em;line-height:.98}
+.hero h1 .last{display:block;color:var(--mint)}
+.tagline{font-size:clamp(1.5rem,2.6vw,2rem);font-weight:800;letter-spacing:-.02em;margin:30px 0 12px}
+.hero-sub{color:var(--muted);font-size:1.13rem;max-width:46ch;margin:0}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 22px;border-radius:11px;border:1px solid var(--line);text-decoration:none;font-weight:700;background:rgba(13,44,28,.45)}
+.btn:hover{border-color:var(--mint-strong)}
+.btn.primary{background:var(--btn);border-color:#1f8a52;color:#eafff1}
+.btn.primary:hover{background:#1a7d49}
+.globe-box{position:relative;min-height:480px}
+#globe{position:absolute;inset:0;width:100%;height:100%}
+.chip-float{position:absolute;display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border:1px solid var(--line);border-radius:9px;background:rgba(6,26,16,.88);font-family:"JetBrains Mono",monospace;font-size:.82rem;font-weight:500}
+.chip-float i{width:7px;height:7px;border-radius:50%;background:var(--mint-strong);flex:none}
+.cf1{top:9%;left:12%}.cf2{top:20%;right:2%}.cf3{bottom:16%;left:4%}.cf4{bottom:7%;right:9%}
+.hero-strip{margin-top:72px;border-top:1px solid var(--line);padding:22px 0 30px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
+.hero-strip .years{font-weight:800}
+.hero-strip .domains{color:var(--muted)}
+.hero-strip .spacer{flex:1}
+.strip-btn{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:10px 18px;border:1px solid var(--line);border-radius:11px;font-weight:700;background:rgba(13,44,28,.45)}
+.strip-btn:hover{border-color:var(--mint-strong)}
+
+/* ---------- About / stats ---------- */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.about-grid .lede{margin-top:8px}
+.pillars{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:64px}
+.pillar{border:1px solid var(--line-soft);border-radius:var(--radius);background:linear-gradient(180deg,rgba(13,44,28,.55),rgba(10,36,23,.35));padding:26px}
+.pillar .metric{font-size:2.1rem;font-weight:800;letter-spacing:-.03em;color:var(--mint);line-height:1}
+.pillar h3{font-size:1.08rem;margin:14px 0 8px;letter-spacing:-.01em}
+.pillar p{color:var(--muted);margin:0;font-size:.98rem}
+
+/* ---------- Journey ---------- */
+.timeline{margin-top:56px;display:grid;gap:16px}
+.job{display:grid;grid-template-columns:250px 1fr;gap:36px;position:relative}
+.job-meta{position:relative;padding:20px 0 20px 30px}
+.job-meta::before{content:"";position:absolute;left:5px;top:0;bottom:-16px;width:1px;background:var(--line)}
+.job:last-child .job-meta::before{bottom:auto;height:34px}
+.job-meta::after{content:"";position:absolute;left:0;top:27px;width:11px;height:11px;border-radius:50%;background:var(--mint-strong);box-shadow:0 0 0 4px rgba(110,231,168,.15)}
+.job-meta .dates{font-weight:800}
+.job-meta .where{color:var(--muted);font-size:.95rem}
+.job-card{border:1px solid var(--line-soft);border-radius:var(--radius);background:linear-gradient(180deg,rgba(13,44,28,.6),rgba(10,36,23,.4));overflow:hidden}
+.job-head{width:100%;text-align:left;display:flex;align-items:center;gap:16px;padding:20px 24px;min-height:44px}
+.job-head .sector{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mint);display:block;margin-bottom:5px}
+.job-head .company{font-size:1.32rem;font-weight:800;letter-spacing:-.02em;display:block;line-height:1.2}
+.job-head .role{color:var(--muted);font-weight:600;display:block;margin-top:3px}
+.job-head .chev{margin-left:auto;flex:none;transition:transform .25s;color:var(--mint)}
+.job-card.open .chev{transform:rotate(180deg)}
+.job-body{display:none;padding:4px 24px 24px;border-top:1px solid var(--line-soft)}
+.job-card.open .job-body{display:block}
+.job-body ul{margin:16px 0 0;padding-left:20px;color:var(--muted)}
+.job-body li{margin:9px 0}
+.job-body li::marker{color:var(--mint-strong)}
+.stack-line{margin-top:20px;font-size:.92rem;color:var(--faint)}
+.stack-line b{color:var(--muted)}
+
+/* ---------- Skills ---------- */
+.stack-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:52px}
+.stack-card{border:1px solid var(--line-soft);border-radius:var(--radius);background:linear-gradient(180deg,rgba(13,44,28,.55),rgba(10,36,23,.35));padding:26px}
+.stack-card h3{font-size:1.22rem;letter-spacing:-.015em}
+.stack-card p{color:var(--muted);margin:9px 0 18px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:.9rem;font-weight:600;color:#dcebe0;background:rgba(6,26,16,.5)}
+.orbit-row{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px;align-items:stretch}
+.orbit{position:relative;border:1px solid var(--line-soft);border-radius:var(--radius);min-height:340px;background:radial-gradient(320px 220px at 50% 55%,rgba(34,120,70,.25),transparent 70%)}
+.orbit::before,.orbit::after{content:"";position:absolute;border:1px solid var(--line-soft);border-radius:50%;inset:12% 8%;transform:rotate(-14deg)}
+.orbit::after{inset:22% 18%;transform:rotate(18deg)}
+.orbit-core{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:104px;height:104px;border-radius:50%;border:1px solid var(--line);background:var(--panel2);display:grid;place-items:center;text-align:center;font-family:"JetBrains Mono",monospace;font-weight:600;color:var(--mint);font-size:.92rem;line-height:1.35;z-index:2}
+.orbit-btn{position:absolute;z-index:3;display:flex;align-items:center;gap:9px;padding:12px 16px;border:1px solid var(--line);border-radius:11px;background:rgba(8,32,20,.92);font-weight:700;font-size:.92rem;min-height:48px;text-align:left}
+.orbit-btn:hover{border-color:var(--mint-strong)}
+.orbit-btn[aria-selected="true"]{background:var(--mint-deep);border-color:var(--mint-strong);color:#eafff1}
+.ob1{top:8%;left:50%;transform:translateX(-50%)}
+.ob2{top:38%;right:4%}
+.ob3{bottom:8%;left:50%;transform:translateX(-50%)}
+.ob4{top:38%;left:4%}
+.orbit-panel{border:1px solid var(--line-soft);border-radius:var(--radius);background:linear-gradient(180deg,rgba(13,44,28,.6),rgba(10,36,23,.4));padding:28px}
+.orbit-panel h3{font-size:1.5rem;letter-spacing:-.02em;margin-bottom:18px}
+.orbit-panel .tag{background:rgba(110,231,168,.13);border-color:transparent}
+.full-skills{margin-top:76px}
+.full-skills h3{font-size:1.7rem;letter-spacing:-.02em}
+.filters{display:flex;flex-wrap:wrap;gap:9px;margin:24px 0 8px}
+.filter-btn{min-height:44px;padding:9px 16px;border:1px solid var(--line);border-radius:10px;font-weight:600;color:var(--muted);background:rgba(13,44,28,.4)}
+.filter-btn:hover{color:var(--ink);border-color:var(--mint-strong)}
+.filter-btn[aria-pressed="true"]{color:var(--mint);border-color:var(--mint-strong);background:rgba(20,83,45,.45)}
+.showing{color:var(--muted);margin:14px 0 22px}
+.skill-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.skill-card{border:1px solid var(--line-soft);border-radius:var(--radius);background:linear-gradient(180deg,rgba(13,44,28,.5),rgba(10,36,23,.32));padding:24px}
+.skill-card h4{margin:0 0 16px;font-size:1.14rem;letter-spacing:-.01em}
+.skill-card[hidden]{display:none}
+
+/* ---------- Projects ---------- */
+.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:52px;align-items:start}
+.case{border:1px solid var(--line-soft);border-radius:16px;background:linear-gradient(180deg,rgba(13,44,28,.62),rgba(10,36,23,.42));padding:28px}
+.case .org{font-family:"JetBrains Mono",monospace;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mint);margin:0 0 12px}
+.case h3{font-size:1.55rem;letter-spacing:-.02em;line-height:1.18}
+.case .when{color:var(--muted);font-weight:600;margin:10px 0 0;font-size:.95rem}
+.case .desc{color:var(--muted);margin:14px 0 0}
+.case .block{border-left:2px solid var(--mint-strong);background:rgba(6,26,16,.45);padding:14px 18px;margin-top:16px;border-radius:0 10px 10px 0}
+.case .block h4{margin:0 0 6px;font-size:1rem}
+.case .block p{margin:0;color:var(--muted);font-size:.97rem}
+.case .tags{margin-top:20px}
+.case .tag{background:rgba(110,231,168,.13);border-color:transparent;font-size:.85rem;padding:5px 11px}
+.outcome{margin:20px 0 0;color:var(--muted)}
+.outcome b{color:var(--ink)}
+.case details{border-top:1px solid var(--line-soft);margin-top:20px}
+.case summary{cursor:pointer;font-weight:700;padding:16px 2px;min-height:44px;display:flex;align-items:center;justify-content:space-between;list-style:none}
+.case summary::-webkit-details-marker{display:none}
+.case summary .chev{color:var(--mint);transition:transform .25s;flex:none}
+.case details[open] summary .chev{transform:rotate(180deg)}
+.case details ul{margin:0 0 8px;padding-left:20px;color:var(--muted)}
+.case details li{margin:8px 0}
+.case details li::marker{color:var(--mint-strong)}
+.case details .stack-line{margin:0 0 10px}
+
+/* ---------- Lab ---------- */
+.lab-card{border:1px solid var(--line-soft);border-radius:16px;background:linear-gradient(180deg,rgba(13,44,28,.6),rgba(10,36,23,.4));padding:30px;margin-top:48px}
+.lab-card>p{color:var(--muted);margin:0 0 22px;font-size:1.05rem}
+.lab-tabs{display:flex;flex-wrap:wrap;gap:10px}
+.lab-tab{min-height:48px;padding:11px 20px;border:1px solid var(--line);border-radius:11px;font-weight:700;background:rgba(6,26,16,.5)}
+.lab-tab[aria-selected="true"]{border-color:var(--mint-strong);background:rgba(20,83,45,.5);color:#eafff1}
+.lab-panel{border-top:1px solid var(--line-soft);margin-top:26px;padding-top:26px}
+.lab-panel h3{font-size:1.55rem;letter-spacing:-.02em}
+.lab-panel p{color:var(--muted);max-width:70ch;margin:10px 0 0}
+.lab-flow{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;align-items:center;font-family:"JetBrains Mono",monospace;font-size:.85rem}
+.lab-flow span{border:1px solid var(--line);border-radius:8px;padding:7px 12px;background:rgba(6,26,16,.55)}
+.lab-flow span.on{border-color:var(--mint-strong);color:var(--mint)}
+.lab-flow em{color:var(--faint);font-style:normal}
+
+/* ---------- Education / contact ---------- */
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:48px}
+.edu{border:1px solid var(--line-soft);border-radius:var(--radius);background:linear-gradient(180deg,rgba(13,44,28,.55),rgba(10,36,23,.35));padding:28px}
+.edu .deg{font-size:1.4rem;font-weight:800;letter-spacing:-.02em}
+.edu .school{color:var(--muted);margin-top:8px}
+.edu .yr{font-family:"JetBrains Mono",monospace;color:var(--mint);margin-top:16px;font-size:.9rem}
+.contact-card{border:1px solid var(--line-soft);border-radius:16px;background:linear-gradient(180deg,rgba(13,44,28,.62),rgba(10,36,23,.42));padding:34px;margin-top:48px}
+.contact-rows{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:28px 0 30px}
+.contact-rows .k{font-family:"JetBrains Mono",monospace;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mint);margin:0 0 8px}
+.contact-rows .v{font-weight:700;font-size:1.06rem;word-break:break-word}
+.contact-rows a.v{text-decoration:none}
+.contact-rows a.v:hover{color:var(--mint)}
+footer{border-top:1px solid var(--line-soft);padding:34px 0 46px;color:var(--faint);font-size:.94rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer a{color:var(--muted);text-decoration:none;padding:6px 0}
+footer a:hover{color:var(--mint)}
+
+/* ---------- Overlays ---------- */
+.overlay{position:fixed;inset:0;z-index:80;background:rgba(2,10,6,.78);backdrop-filter:blur(6px);display:none;align-items:flex-start;justify-content:center;padding:96px 18px 24px}
+.overlay.open{display:flex}
+.dialog{width:min(620px,100%);border:1px solid var(--line);border-radius:16px;background:#081f13;padding:28px;max-height:calc(100vh - 140px);overflow:auto}
+.dialog h3{font-size:1.5rem;letter-spacing:-.02em}
+.dialog .close-row{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.search-input{width:100%;margin-top:20px;min-height:52px;padding:13px 16px;border-radius:11px;border:1px solid var(--line);background:rgba(6,26,16,.7);color:var(--ink);font:inherit}
+.search-input::placeholder{color:var(--faint)}
+.search-results{margin-top:14px;display:grid;gap:6px}
+.search-results a{display:flex;justify-content:space-between;gap:14px;padding:13px 14px;border-radius:10px;text-decoration:none;font-weight:600;color:var(--muted)}
+.search-results a:hover{background:rgba(20,83,45,.4);color:var(--ink)}
+.search-results a small{color:var(--faint);font-family:"JetBrains Mono",monospace;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;padding-top:3px}
+.search-empty{color:var(--muted);padding:14px}
+.qv-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}
+.qv-stats div{border:1px solid var(--line-soft);border-radius:12px;padding:16px}
+.qv-stats b{display:block;font-size:1.5rem;color:var(--mint);letter-spacing:-.02em}
+.qv-stats span{color:var(--muted);font-size:.92rem}
+.dialog p{color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);z-index:90;background:#0d2c1c;border:1px solid var(--mint-strong);color:#eafff1;font-weight:700;padding:13px 20px;border-radius:11px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+@media print{.reveal{opacity:1;transform:none}header{display:none}}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1020px){
+  .nav nav{display:none}
+  .menu-btn{display:grid}
+  .hero-grid{grid-template-columns:1fr}
+  .globe-box{min-height:400px;max-width:560px;width:100%;margin:0 auto}
+  .about-grid,.orbit-row{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  section{padding:72px 0}
+  .hero{padding-top:124px}
+  .wrap{padding:0 18px}
+  .nav{padding:0 18px;gap:14px}
+  .brand span.name{font-size:.98rem}
+  .pillars,.stack-grid,.skill-grid,.case-grid,.edu-grid{grid-template-columns:1fr}
+  .job{grid-template-columns:1fr;gap:6px}
+  .job-meta{padding:14px 0 4px 30px}
+  .job-meta::before{bottom:-6px}
+  .contact-rows{grid-template-columns:1fr}
+  .globe-box{min-height:340px}
+  .cf1{left:2%}.cf3{left:0}.cf2{right:0}.cf4{right:2%}
+  .orbit{min-height:360px}
+  .ob2{right:2%}.ob4{left:2%}
+  .orbit-btn{font-size:.85rem;padding:10px 12px;max-width:44%}
+  .qv-stats{grid-template-columns:1fr 1fr}
+  .overlay{padding-top:84px}
+  .hero-strip .spacer{display:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="brand" href="#home" aria-label="Abhishek Mummidi — home">
+      <span class="badge" aria-hidden="true">AM</span>
+      <span class="name">Abhishek Mummidi</span>
+    </a>
+    <nav aria-label="Primary">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#about" data-nav="about">About</a>
+      <a href="#journey" data-nav="journey">Journey</a>
+      <a href="#skills" data-nav="skills">Skills</a>
+      <a href="#projects" data-nav="projects">Projects</a>
+      <a href="#lab" data-nav="lab">Workflow Lab</a>
+      <a href="#education" data-nav="education">Education</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+    </nav>
+    <button class="icon-btn" id="searchBtn" aria-label="Search this portfolio">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+    </button>
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#home">Home</a><a href="#about">About</a><a href="#journey">Journey</a>
+    <a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#lab">Workflow Lab</a>
+    <a href="#education">Education</a><a href="#contact">Contact</a>
+  </div>
+  <div id="progress" aria-hidden="true"></div>
+</header>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="hero" id="home">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Senior Front-End Engineer</p>
+        <h1>Abhishek <span class="last">Mummidi</span></h1>
+        <p class="tagline">Interfaces that move work forward.</p>
+        <p class="hero-sub">I build responsive, high-throughput web applications with React and TypeScript — reusable component libraries, standardized workflow templates, and data-intensive review interfaces for complex operations.</p>
+        <div class="cta-row">
+          <a class="btn primary" href="#projects">Explore projects</a>
+          <a class="btn" href="#skills">Explore my stack</a>
+          <a class="btn" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <div class="globe-box" aria-hidden="true">
+        <canvas id="globe"></canvas>
+        <span class="chip-float cf1"><i></i>React 18</span>
+        <span class="chip-float cf2"><i></i>TypeScript</span>
+        <span class="chip-float cf3"><i></i>RTK Query</span>
+        <span class="chip-float cf4"><i></i>GraphQL</span>
+      </div>
+    </div>
+    <div class="hero-strip">
+      <span class="years">12+ years</span>
+      <span class="domains">Retail, healthcare, finance</span>
+      <span class="spacer"></span>
+      <button class="strip-btn" id="pauseBtn" aria-pressed="false">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg>
+        <span id="pauseLabel">Pause motion</span>
+      </button>
+      <button class="strip-btn" id="quickBtn">Quick view</button>
+      <a class="strip-btn" href="#about" aria-label="Scroll to about section" style="text-decoration:none">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m0 0 6-6m-6 6-6-6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about">
+  <div class="wrap">
+    <div class="about-grid reveal">
+      <div>
+        <p class="eyebrow">About</p>
+        <h2>Reusable UI, measured in outcomes.</h2>
+      </div>
+      <p class="lede">For 12+ years I have designed, built, and operationalized web applications with React, TypeScript, JavaScript (ES6+), HTML5, and CSS3. My work centers on reusable UI component libraries and standardized workflow templates that streamline complex review, data validation, and operator tasks — backed by client-side and API caching architectures, state normalization, automated end-to-end testing, and AI-assisted development workflows.</p>
+    </div>
+    <div class="pillars">
+      <article class="pillar reveal">
+        <div class="metric">40%</div>
+        <h3>Fewer unnecessary re-renders</h3>
+        <p>Normalized Redux Toolkit state, memoized selectors, RTK Query centralized caching, and route-level code splitting keep data-heavy screens fast.</p>
+      </article>
+      <article class="pillar reveal">
+        <div class="metric">35%</div>
+        <h3>Faster query response times</h3>
+        <p>GraphQL schema mapping and Apollo Client integration streamline complex data fetching across user-facing modules.</p>
+      </article>
+      <article class="pillar reveal">
+        <div class="metric">30%</div>
+        <h3>Higher workflow efficiency</h3>
+        <p>Drag-and-drop interactions, autocomplete controls, multi-criteria filtering, pagination, and real-time validation improve operational user efficiency by up to 30%.</p>
+      </article>
+      <article class="pillar reveal">
+        <div class="metric">200+ hrs</div>
+        <h3>Saved every month</h3>
+        <p>Automated compliance, audit, and data-discrepancy reporting workflows replaced manual verification work at scale.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= JOURNEY ================= -->
+<section id="journey">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Career Journey</p>
+      <h2>Client engagements</h2>
+    </div>
+    <div class="timeline" id="timeline"></div>
+  </div>
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section id="skills">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Technical Skills</p>
+      <h2>Technology stack</h2>
+    </div>
+
+    <div class="stack-grid">
+      <article class="stack-card reveal">
+        <h3>Front-End Core</h3>
+        <p>Responsive, accessible interfaces built on modern React and strict TypeScript.</p>
+        <div class="tags"><span class="tag">React 18</span><span class="tag">TypeScript</span><span class="tag">JavaScript ES6+</span><span class="tag">HTML5 / CSS3</span></div>
+      </article>
+      <article class="stack-card reveal">
+        <h3>State &amp; Caching</h3>
+        <p>Normalized state and centralized caching that cut re-renders and query times.</p>
+        <div class="tags"><span class="tag">Redux Toolkit</span><span class="tag">RTK Query</span><span class="tag">GraphQL Apollo</span><span class="tag">Custom Hooks</span></div>
+      </article>
+      <article class="stack-card reveal">
+        <h3>Testing &amp; Quality</h3>
+        <p>Automated E2E and unit suites wired into CI/CD with strict type-safety.</p>
+        <div class="tags"><span class="tag">Cypress</span><span class="tag">Jasmine</span><span class="tag">Karma</span><span class="tag">TDD</span></div>
+      </article>
+      <article class="stack-card reveal">
+        <h3>Architecture &amp; Data</h3>
+        <p>Micro-frontends, search, and event-driven services behind the interface.</p>
+        <div class="tags"><span class="tag">Next.js</span><span class="tag">Micro-Frontends</span><span class="tag">Elasticsearch</span><span class="tag">Kafka</span></div>
+      </article>
+    </div>
+
+    <div class="orbit-row reveal">
+      <div class="orbit" role="tablist" aria-label="Skill areas">
+        <div class="orbit-core" aria-hidden="true">&lt;/&gt;<br>React</div>
+        <button class="orbit-btn ob1" role="tab" data-orbit="core" aria-selected="true">Front-End Core</button>
+        <button class="orbit-btn ob2" role="tab" data-orbit="state" aria-selected="false">State &amp; Caching</button>
+        <button class="orbit-btn ob3" role="tab" data-orbit="testing" aria-selected="false">Testing &amp; Quality</button>
+        <button class="orbit-btn ob4" role="tab" data-orbit="arch" aria-selected="false">Architecture &amp; Data</button>
+      </div>
+      <div class="orbit-panel" id="orbitPanel" aria-live="polite"></div>
+    </div>
+
+    <div class="full-skills reveal">
+      <h3>Full technical skills</h3>
+      <div class="filters" id="filters" role="group" aria-label="Filter skill categories"></div>
+      <p class="showing" id="showing"></p>
+      <div class="skill-grid" id="skillGrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section id="projects">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Projects</p>
+      <h2>Selected case studies</h2>
+    </div>
+    <div class="case-grid" id="caseGrid"></div>
+  </div>
+</section>
+
+<!-- ================= LAB ================= -->
+<section id="lab">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Workflow Lab</p>
+      <h2>Inside a cached data workflow.</h2>
+    </div>
+    <div class="lab-card reveal">
+      <p>An illustrative walkthrough of the request-to-render path behind the interfaces I build — standardized API communication, centralized caching, and normalized state.</p>
+      <div class="lab-tabs" role="tablist" aria-label="Workflow steps">
+        <button class="lab-tab" role="tab" data-lab="0" aria-selected="true">Query</button>
+        <button class="lab-tab" role="tab" data-lab="1" aria-selected="false">Cache</button>
+        <button class="lab-tab" role="tab" data-lab="2" aria-selected="false">Render</button>
+      </div>
+      <div class="lab-panel" id="labPanel" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EDUCATION ================= -->
+<section id="education">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Credentials</p>
+      <h2>Education</h2>
+    </div>
+    <div class="edu-grid">
+      <article class="edu reveal">
+        <div class="deg">Master of Science</div>
+        <div class="school">Wichita State University — Wichita, KS</div>
+        <div class="yr">2014</div>
+      </article>
+      <article class="edu reveal">
+        <div class="deg">Bachelor of Engineering</div>
+        <div class="school">Anna University — Chennai, India</div>
+        <div class="yr">2013</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Contact</p>
+      <h2>Let&rsquo;s build the next interface.</h2>
+    </div>
+    <div class="contact-card reveal">
+      <p class="lede" style="margin:0">Senior front-end roles, component-library work, or a workflow interface that needs to move faster — reach me directly.</p>
+      <div class="contact-rows">
+        <div>
+          <p class="k">Email</p>
+          <a class="v" href="mailto:m.abhi0311091@gmail.com">m.abhi0311091@gmail.com</a>
+        </div>
+        <div>
+          <p class="k">Phone</p>
+          <a class="v" href="tel:+19453702465">945-370-2465</a>
+        </div>
+        <div>
+          <p class="k">Location</p>
+          <span class="v">Princeton, TX</span>
+        </div>
+      </div>
+      <div class="cta-row" style="margin-top:0">
+        <a class="btn primary" href="mailto:m.abhi0311091@gmail.com?subject=Front-End%20Engineering%20Opportunity">Send an email</a>
+        <button class="btn" id="copyEmail">Copy email address</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Abhishek Mummidi — Senior Front-End Engineer</span>
+    <span>
+      <a href="#journey">Journey</a> &nbsp;·&nbsp;
+      <a href="#skills">Skills</a> &nbsp;·&nbsp;
+      <a href="#projects">Projects</a> &nbsp;·&nbsp;
+      <a href="#contact">Contact</a>
+    </span>
+  </div>
+</footer>
+
+<!-- Search overlay -->
+<div class="overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Search this portfolio">
+  <div class="dialog">
+    <div class="close-row">
+      <h3>Search</h3>
+      <button class="icon-btn" data-close aria-label="Close search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <input class="search-input" id="searchInput" type="search" placeholder="Try “Cypress”, “Albertsons”, “GraphQL”…" autocomplete="off">
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<!-- Quick view overlay -->
+<div class="overlay" id="quickOverlay" role="dialog" aria-modal="true" aria-label="Quick view">
+  <div class="dialog">
+    <div class="close-row">
+      <h3>Abhishek Mummidi</h3>
+      <button class="icon-btn" data-close aria-label="Close quick view">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <p>Senior Front-End Engineer — React, TypeScript &amp; interactive workflow platforms. Princeton, TX.</p>
+    <div class="qv-stats">
+      <div><b>12+ years</b><span>Front-end engineering</span></div>
+      <div><b>5 engagements</b><span>Retail · healthcare · finance</span></div>
+      <div><b>40%</b><span>Fewer UI re-renders</span></div>
+      <div><b>200+ hrs/mo</b><span>Manual work automated</span></div>
+    </div>
+    <div class="cta-row" style="margin-top:0">
+      <a class="btn primary" href="#projects" data-close-link>Explore projects</a>
+      <a class="btn" href="mailto:m.abhi0311091@gmail.com">m.abhi0311091@gmail.com</a>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+var $ = function(s, c){ return (c||document).querySelector(s); };
+var $$ = function(s, c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); };
+var esc = function(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); };
+
+/* ================= Data (from resume) ================= */
+var JOBS = [
+  { company:"Albertsons", sector:"Retail", role:"Sr. Front-End Developer",
+    dates:"Jul 2025 – Present", where:"",
+    points:[
+      "Architected global state management using React 18, TypeScript, and Redux Toolkit with normalized slices and memoized selectors, reducing unnecessary UI re-renders by 40%.",
+      "Implemented RTK Query middleware and GraphQL Apollo Client integration for standardized API communication, centralized request caching, local state hydration, and offline caching.",
+      "Integrated GraphQL-based APIs to streamline complex data fetching, improving query response times by 35%.",
+      "Built a library of reusable custom React hooks and standardized UI templates to abstract state logic and accelerate feature development across distributed modules.",
+      "Enforced strict TypeScript typings across components, hooks, Redux actions, and GraphQL queries, minimizing runtime errors.",
+      "Improved initial load performance with route-based code splitting and lazy loading using React Router v6 and React Suspense.",
+      "Created component, sequence, and application flow diagrams in draw.io for cross-team alignment.",
+      "Leveraged GitHub Copilot for refactoring, prototyping, and unit test generation, increasing delivery efficiency by 20%."
+    ],
+    stack:"React 18, TypeScript, Redux Toolkit, RTK Query, GraphQL (Apollo), React Router v6, Node.js, Spring Boot Microservices, CI/CD, GitHub Copilot, Draw.io" },
+  { company:"Spectra Laboratories / Fresenius Medical Care", sector:"Healthcare", role:"Sr. Front-End Developer",
+    dates:"Aug 2023 – Jul 2025", where:"",
+    points:[
+      "Spearheaded front-end development of a mission-critical patient and data management platform using React and TypeScript, driving a 30% increase in staff workflow efficiency.",
+      "Integrated Elasticsearch endpoints into search and record-review interfaces, accelerating data retrieval by 40%.",
+      "Established user feedback loops and usability evaluation mechanisms, translating operator insights into iterative UI/UX refinements.",
+      "Built automated compliance, audit, and data-discrepancy reporting workflows with Node.js, Azure Functions, and SQL/Elasticsearch comparisons, saving 200+ hours of manual verification per month.",
+      "Configured strict ESLint, Prettier, and TypeScript rules alongside automated Azure DevOps CI/CD pipelines.",
+      "Documented component hierarchies, state flows, and API patterns in draw.io to streamline onboarding.",
+      "Engineered secure Node.js API layers and event-driven Kafka integrations supporting real-time synchronization and HIPAA-compliant access controls."
+    ],
+    stack:"React, TypeScript, Node.js, Elasticsearch, Kafka, Azure Functions, Azure DevOps CI/CD, SQL, RESTful APIs, ESLint/Prettier, Draw.io" },
+  { company:"JPMorgan Chase", sector:"Finance", role:"Sr. Front-End Developer – Project Lead",
+    dates:"Dec 2017 – Aug 2023", where:"Plano, TX",
+    points:[
+      "Led UI architecture, technical grooming, and sprint execution for enterprise web applications with Product Owners and UX designers.",
+      "Designed and maintained a Custom Reusable React Components Library and component templating patterns to standardize UI behavior across multiple teams.",
+      "Built interactive, responsive UI modules: drag-and-drop interfaces, autocomplete controls, dynamic forms, and multi-column data grids with server-side pagination, filtering, and sorting.",
+      "Developed interactive React product tours and inline guidance flows to onboard users and reduce operational errors.",
+      "Implemented front-end usage metrics and end-to-end event tracing to analyze interaction bottlenecks and optimize workflow completion rates.",
+      "Conducted pull request reviews and mentored junior and mid-level front-end engineers.",
+      "Built and integrated GraphQL schemas, queries, and mutations with React front-ends and Spring Boot microservices via API Gateway.",
+      "Led phased modernization migrating legacy AngularJS views to React and Angular 9/13 with RxJS and modular SASS.",
+      "Optimized backend queries and connection pooling across PostgreSQL and MS SQL Server, cutting dashboard API response times by up to 40%."
+    ],
+    stack:"React, Redux, TypeScript, JavaScript (ES6+), HTML5, CSS3/SASS, GraphQL, Angular 9/13, RxJS, Node.js, Spring Boot, Kafka, PostgreSQL, Jenkins" },
+  { company:"Morgan Stanley", sector:"Finance", role:"Sr. Front-End Developer",
+    dates:"Oct 2015 – Dec 2017", where:"",
+    points:[
+      "Developed responsive single-page applications using TypeScript, Object-Oriented JavaScript, Angular, NgRx, and SCSS with reusable components, directives, and modular services.",
+      "Practiced Test-Driven Development, building unit, integration, and end-to-end suites with Cypress, Jasmine, and Karma.",
+      "Reduced CI build bottlenecks by parallelizing Cypress execution and implementing retry strategies for flaky UI tests.",
+      "Partnered with QA daily to diagnose cross-browser rendering issues and optimize front-end runtime performance."
+    ],
+    stack:"TypeScript, JavaScript, Angular, NgRx, HTML5, CSS3/SCSS, Cypress, Jasmine, Karma, RESTful APIs, MongoDB, Git" },
+  { company:"Blue Cross Blue Shield", sector:"Healthcare", role:"Front-End Developer",
+    dates:"Feb 2014 – Sep 2015", where:"Chicago, IL",
+    points:[
+      "Prototyped and built interactive interfaces using HTML5, CSS3, SASS, JavaScript, React, and Angular for tracking real-time transaction notifications.",
+      "Developed reusable UI widgets — dynamic dropdowns, date-time pickers, interactive charts, modal dialogs, toast notifications, and custom form validators.",
+      "Executed full UX redesigns of high-traffic portals using responsive grid systems, improving readability, cross-device compatibility, and task completion."
+    ],
+    stack:"HTML5, CSS3, SASS, JavaScript, React, Angular, AJAX, JSON, Bootstrap, Jasmine, Karma, Git" }
+];
+
+var SKILL_CATS = [
+  { id:"core", name:"Front-End Core",
+    skills:["React (v18)","TypeScript","JavaScript (ES6+)","HTML5","CSS3","SASS/SCSS","JSX","Responsive Web Design","Cross-Browser Compatibility","W3C Accessibility Standards"] },
+  { id:"state", name:"State & Caching",
+    skills:["Redux Toolkit","RTK Query","Centralized & Offline Caching","GraphQL (Apollo Client)","Context API","Custom React Hooks","RxJS","NgRx"] },
+  { id:"testing", name:"UI Testing & Quality",
+    skills:["Cypress E2E","Custom Commands","Parallel Execution","Time-Travel Debugging","Jasmine","Karma","Mocha","Chai","JUnit","TDD","ESLint","Prettier"] },
+  { id:"arch", name:"Architecture & Tooling",
+    skills:["Next.js","Micro-Frontends","Web Components","React Router v6","Webpack","Vite","Git","GitHub Copilot","Draw.io","JIRA","Azure DevOps","Jenkins","GitHub Actions"] },
+  { id:"data", name:"Backend, Search & Data",
+    skills:["Node.js (Express)","Python (Flask, Django, Pandas)","Java (Spring Boot)","RESTful APIs","Elasticsearch","Kafka","PostgreSQL","MS SQL Server","MongoDB"] }
+];
+
+var ORBIT = {
+  core:{ title:"Front-End Core", skills:SKILL_CATS[0].skills },
+  state:{ title:"State & Caching", skills:SKILL_CATS[1].skills },
+  testing:{ title:"UI Testing & Quality", skills:SKILL_CATS[2].skills },
+  arch:{ title:"Architecture & Tooling", skills:SKILL_CATS[3].skills }
+};
+
+var CASES = [
+  { org:"Albertsons", title:"State, caching, and a faster React platform",
+    when:"Sr. Front-End Developer · Jul 2025 – Present",
+    desc:"Global state architecture and standardized API communication for user-facing retail modules.",
+    blocks:[
+      ["Normalized state architecture","React 18 and Redux Toolkit with normalized slices and memoized selectors, plus reusable hooks and UI templates shared across distributed modules."],
+      ["Centralized caching","RTK Query middleware and GraphQL Apollo integration with local state hydration and offline caching; route-based code splitting with React Router v6 and Suspense."]
+    ],
+    tags:["React 18","TypeScript","Redux Toolkit","RTK Query","GraphQL Apollo"],
+    outcome:"40% fewer unnecessary re-renders and 35% faster query response times; AI-assisted workflows lifted delivery efficiency by 20%.",
+    details:JOBS[0].points, stack:JOBS[0].stack },
+  { org:"Spectra Laboratories / Fresenius", title:"Patient and data management platform",
+    when:"Sr. Front-End Developer · Aug 2023 – Jul 2025",
+    desc:"A mission-critical platform redesigning review and operational workflows for healthcare staff.",
+    blocks:[
+      ["Search and record review","Elasticsearch-backed search and review interfaces cut wait times during high-volume review tasks."],
+      ["Automated compliance reporting","Node.js, Azure Functions, and SQL/Elasticsearch comparisons replaced manual audit and discrepancy verification."]
+    ],
+    tags:["React","TypeScript","Elasticsearch","Kafka","Azure Functions"],
+    outcome:"30% higher staff workflow efficiency, 40% faster data retrieval, and 200+ hours of manual verification saved per month.",
+    details:JOBS[1].points, stack:JOBS[1].stack },
+  { org:"JPMorgan Chase", title:"Reusable component library and workflow UIs",
+    when:"Sr. Front-End Developer – Project Lead · Dec 2017 – Aug 2023",
+    desc:"Enterprise web applications standardized on a custom React component library and templating patterns.",
+    blocks:[
+      ["Interactive workflow modules","Drag-and-drop interfaces, autocomplete, dynamic forms, and data grids with server-side pagination, filtering, and sorting — plus product tours and inline guidance."],
+      ["Modernization and metrics","Phased migration from AngularJS to React and Angular 9/13, with usage metrics and event tracing to optimize workflow completion."]
+    ],
+    tags:["React","Redux","GraphQL","Angular 9/13","RxJS","Spring Boot"],
+    outcome:"Consistent UI behavior across multiple teams and dashboard API response times cut by up to 40%.",
+    details:JOBS[2].points, stack:JOBS[2].stack },
+  { org:"Morgan Stanley", title:"Test-driven single-page applications",
+    when:"Sr. Front-End Developer · Oct 2015 – Dec 2017",
+    desc:"Responsive SPAs built with reusable components, directives, and modular services.",
+    blocks:[
+      ["TDD from the start","Unit, integration, and end-to-end suites in Cypress, Jasmine, and Karma covering new features and edge cases."],
+      ["Faster, stabler CI","Parallelized Cypress execution and retry strategies reduced build bottlenecks and flaky-test noise."]
+    ],
+    tags:["TypeScript","Angular","NgRx","Cypress","Jasmine","Karma"],
+    outcome:"Rigorous test coverage with shorter CI cycles and daily QA partnership on cross-browser performance.",
+    details:JOBS[3].points, stack:JOBS[3].stack },
+  { org:"Blue Cross Blue Shield", title:"Reusable widget suite and portal redesign",
+    when:"Front-End Developer · Feb 2014 – Sep 2015",
+    desc:"Interactive interfaces for tracking and reviewing real-time transaction notifications.",
+    blocks:[
+      ["Standardized widgets","Dynamic dropdowns, date-time pickers, interactive charts, modals, toasts, and custom validators shared across screens."],
+      ["Responsive redesign","Full UX redesigns of high-traffic portals on responsive grid systems."]
+    ],
+    tags:["HTML5","CSS3/SASS","JavaScript","React","Angular","Bootstrap"],
+    outcome:"Improved readability, cross-device compatibility, and task completion on high-traffic portals.",
+    details:JOBS[4].points, stack:JOBS[4].stack }
+];
+
+var LAB = [
+  { tab:"Query", title:"Start with a typed query",
+    body:"Components declare what they need through RTK Query endpoints or GraphQL queries with strict TypeScript typings across actions, hooks, and responses — so data contracts are checked at build time, not in production.",
+    flow:["Component","RTK Query / GraphQL","API Gateway","Microservices"] },
+  { tab:"Cache", title:"Cache centrally, hydrate locally",
+    body:"RTK Query middleware and Apollo Client provide centralized request caching, local state hydration, and offline caching. Normalized slices and memoized selectors mean shared data is stored once and derived views stay stable.",
+    flow:["Request","Central cache","Normalized state","Memoized selectors"] },
+  { tab:"Render", title:"Render only what changed",
+    body:"With normalized state and memoized selectors, screens re-render only where data actually changed — 40% fewer unnecessary re-renders — while route-level code splitting keeps the first load lean.",
+    flow:["State change","Selector diff","Targeted re-render","Operator task done"] }
+];
+
+/* ================= Journey ================= */
+var chev = '<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+$("#timeline").innerHTML = JOBS.map(function(j, i){
+  return '<div class="job reveal">' +
+    '<div class="job-meta"><div class="dates">' + esc(j.dates) + '</div>' +
+    (j.where ? '<div class="where">' + esc(j.where) + '</div>' : '') + '</div>' +
+    '<div class="job-card' + (i === 0 ? ' open' : '') + '">' +
+      '<button class="job-head" aria-expanded="' + (i === 0) + '">' +
+        '<span><span class="sector">' + esc(j.sector) + '</span>' +
+        '<span class="company">' + esc(j.company) + '</span>' +
+        '<span class="role">' + esc(j.role) + '</span></span>' + chev +
+      '</button>' +
+      '<div class="job-body"><ul>' +
+        j.points.map(function(p){ return "<li>" + esc(p) + "</li>"; }).join("") +
+      '</ul><p class="stack-line"><b>Core stack:</b> ' + esc(j.stack) + '</p></div>' +
+    '</div></div>';
+}).join("");
+$$(".job-head").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var card = btn.parentElement;
+    var open = card.classList.toggle("open");
+    btn.setAttribute("aria-expanded", open);
+  });
+});
+
+/* ================= Skills: orbit + filters ================= */
+function renderOrbit(key){
+  var d = ORBIT[key];
+  $("#orbitPanel").innerHTML = "<h3>" + esc(d.title) + '</h3><div class="tags">' +
+    d.skills.map(function(s){ return '<span class="tag">' + esc(s) + "</span>"; }).join("") + "</div>";
+  $$(".orbit-btn").forEach(function(b){
+    b.setAttribute("aria-selected", b.getAttribute("data-orbit") === key);
+  });
+}
+$$(".orbit-btn").forEach(function(b){
+  b.addEventListener("click", function(){ renderOrbit(b.getAttribute("data-orbit")); });
+});
+renderOrbit("core");
+
+var filterDefs = [{ id:"all", name:"All skills" }].concat(SKILL_CATS);
+$("#filters").innerHTML = filterDefs.map(function(f){
+  return '<button class="filter-btn" data-filter="' + f.id + '" aria-pressed="' + (f.id === "all") + '">' + esc(f.name) + "</button>";
+}).join("");
+$("#skillGrid").innerHTML = SKILL_CATS.map(function(c){
+  return '<article class="skill-card" data-cat="' + c.id + '"><h4>' + esc(c.name) + '</h4><div class="tags">' +
+    c.skills.map(function(s){ return '<span class="tag">' + esc(s) + "</span>"; }).join("") + "</div></article>";
+}).join("");
+function applyFilter(id){
+  var shown = 0;
+  $$(".skill-card").forEach(function(card){
+    var show = id === "all" || card.getAttribute("data-cat") === id;
+    card.hidden = !show;
+    if (show) shown++;
+  });
+  $("#showing").textContent = "Showing " + shown + " of " + SKILL_CATS.length + " skill categories";
+  $$(".filter-btn").forEach(function(b){
+    b.setAttribute("aria-pressed", b.getAttribute("data-filter") === id);
+  });
+}
+$$(".filter-btn").forEach(function(b){
+  b.addEventListener("click", function(){ applyFilter(b.getAttribute("data-filter")); });
+});
+applyFilter("all");
+
+/* ================= Projects ================= */
+$("#caseGrid").innerHTML = CASES.map(function(c){
+  return '<article class="case reveal">' +
+    '<p class="org">' + esc(c.org) + "</p>" +
+    "<h3>" + esc(c.title) + "</h3>" +
+    '<p class="when">' + esc(c.when) + "</p>" +
+    '<p class="desc">' + esc(c.desc) + "</p>" +
+    c.blocks.map(function(b){
+      return '<div class="block"><h4>' + esc(b[0]) + "</h4><p>" + esc(b[1]) + "</p></div>";
+    }).join("") +
+    '<div class="tags">' + c.tags.map(function(t){ return '<span class="tag">' + esc(t) + "</span>"; }).join("") + "</div>" +
+    '<p class="outcome"><b>Outcome</b>&nbsp; ' + esc(c.outcome) + "</p>" +
+    "<details><summary>Implementation details " + chev + "</summary><ul>" +
+      c.details.map(function(p){ return "<li>" + esc(p) + "</li>"; }).join("") + "</ul></details>" +
+    "<details><summary>Full technology stack " + chev + '</summary><p class="stack-line">' + esc(c.stack) + "</p></details>" +
+  "</article>";
+}).join("");
+
+/* ================= Lab ================= */
+function renderLab(i){
+  var d = LAB[i];
+  $("#labPanel").innerHTML = "<h3>" + esc(d.title) + "</h3><p>" + esc(d.body) + '</p>' +
+    '<div class="lab-flow">' + d.flow.map(function(s, j){
+      return (j ? "<em>→</em>" : "") + '<span class="' + (j === 1 ? "on" : "") + '">' + esc(s) + "</span>";
+    }).join("") + "</div>";
+  $$(".lab-tab").forEach(function(b){
+    b.setAttribute("aria-selected", Number(b.getAttribute("data-lab")) === i);
+  });
+}
+$$(".lab-tab").forEach(function(b){
+  b.addEventListener("click", function(){ renderLab(Number(b.getAttribute("data-lab"))); });
+});
+renderLab(0);
+
+/* ================= Nav: progress, active, mobile ================= */
+var progress = $("#progress");
+function onScroll(){
+  var h = document.documentElement;
+  var max = h.scrollHeight - h.clientHeight;
+  progress.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+}
+window.addEventListener("scroll", onScroll, { passive:true });
+onScroll();
+
+var sections = ["home","about","journey","skills","projects","lab","education","contact"];
+var navObs = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if (e.isIntersecting){
+      $$(".nav nav a").forEach(function(a){
+        a.classList.toggle("active", a.getAttribute("data-nav") === e.target.id);
+      });
+    }
+  });
+}, { rootMargin:"-40% 0px -55% 0px" });
+sections.forEach(function(id){ var el = document.getElementById(id); if (el) navObs.observe(el); });
+
+var menuBtn = $("#menuBtn"), mobileNav = $("#mobileNav");
+menuBtn.addEventListener("click", function(){
+  var open = mobileNav.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", open);
+  menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+});
+$$("a", mobileNav).forEach(function(a){
+  a.addEventListener("click", function(){
+    mobileNav.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded", "false");
+    menuBtn.setAttribute("aria-label", "Open menu");
+  });
+});
+
+/* Reveal on scroll */
+var revealObs = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if (e.isIntersecting){ e.target.classList.add("in"); revealObs.unobserve(e.target); }
+  });
+}, { threshold:.08 });
+$$(".reveal").forEach(function(el){ revealObs.observe(el); });
+/* Safety net: content must never stay hidden if the observer never fires
+   (full-page capture, print, unusual scroll containers). */
+setTimeout(function(){
+  $$(".reveal").forEach(function(el){ el.classList.add("in"); });
+}, 1200);
+
+/* ================= Overlays: search + quick view ================= */
+var lastFocus = null;
+function openOverlay(id){
+  lastFocus = document.activeElement;
+  $(id).classList.add("open");
+  var input = $(id + " input");
+  (input || $(id + " .dialog button")).focus();
+}
+function closeOverlays(){
+  $$(".overlay").forEach(function(o){ o.classList.remove("open"); });
+  if (lastFocus) lastFocus.focus();
+}
+$("#searchBtn").addEventListener("click", function(){ openOverlay("#searchOverlay"); renderSearch(""); });
+$("#quickBtn").addEventListener("click", function(){ openOverlay("#quickOverlay"); });
+$$(".overlay").forEach(function(o){
+  o.addEventListener("click", function(e){ if (e.target === o) closeOverlays(); });
+});
+$$("[data-close]").forEach(function(b){ b.addEventListener("click", closeOverlays); });
+$$("[data-close-link]").forEach(function(a){ a.addEventListener("click", closeOverlays); });
+document.addEventListener("keydown", function(e){
+  if (e.key === "Escape") closeOverlays();
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k"){
+    e.preventDefault(); openOverlay("#searchOverlay"); renderSearch($("#searchInput").value);
+  }
+});
+
+var SEARCH_INDEX = [
+  { label:"About — reusable UI, measured in outcomes", kind:"Section", href:"#about", keys:"about summary reusable workflow" },
+  { label:"Career journey — client engagements", kind:"Section", href:"#journey", keys:"experience jobs career timeline" },
+  { label:"Technology stack", kind:"Section", href:"#skills", keys:"skills stack technologies" },
+  { label:"Selected case studies", kind:"Section", href:"#projects", keys:"projects case studies work" },
+  { label:"Workflow Lab — cached data workflow", kind:"Section", href:"#lab", keys:"lab cache query render rtk" },
+  { label:"Education", kind:"Section", href:"#education", keys:"education degree wichita anna university" },
+  { label:"Contact", kind:"Section", href:"#contact", keys:"contact email phone hire" }
+];
+JOBS.forEach(function(j){
+  SEARCH_INDEX.push({ label:j.company + " — " + j.role, kind:"Engagement", href:"#journey",
+    keys:(j.company + " " + j.sector + " " + j.stack).toLowerCase() });
+});
+SKILL_CATS.forEach(function(c){
+  c.skills.forEach(function(s){
+    SEARCH_INDEX.push({ label:s, kind:c.name, href:"#skills", keys:(s + " " + c.name).toLowerCase() });
+  });
+});
+function renderSearch(q){
+  q = q.trim().toLowerCase();
+  var hits = SEARCH_INDEX.filter(function(item){
+    return !q || item.label.toLowerCase().indexOf(q) > -1 || item.keys.indexOf(q) > -1;
+  }).slice(0, 9);
+  $("#searchResults").innerHTML = hits.length
+    ? hits.map(function(h){
+        return '<a href="' + h.href + '">' + esc(h.label) + "<small>" + esc(h.kind) + "</small></a>";
+      }).join("")
+    : '<p class="search-empty">No matches for “' + esc(q) + '”. Try a technology or company name.</p>';
+  $$("#searchResults a").forEach(function(a){
+    a.addEventListener("click", closeOverlays);
+  });
+}
+$("#searchInput").addEventListener("input", function(){ renderSearch(this.value); });
+
+/* Copy email */
+var toast = $("#toast"), toastTimer = null;
+function showToast(msg){
+  toast.textContent = msg;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 2600);
+}
+$("#copyEmail").addEventListener("click", function(){
+  var email = "m.abhi0311091@gmail.com";
+  function done(){ showToast("Email address copied"); }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(email).then(done, function(){ showToast(email); });
+  } else { showToast(email); }
+});
+
+/* ================= Globe canvas ================= */
+var canvas = $("#globe"), ctx = canvas.getContext("2d");
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var paused = reduced, raf = null, angle = 0.6;
+var pauseBtn = $("#pauseBtn"), pauseLabel = $("#pauseLabel");
+function syncPause(){
+  pauseLabel.textContent = paused ? "Resume motion" : "Pause motion";
+  pauseBtn.setAttribute("aria-pressed", paused);
+}
+pauseBtn.addEventListener("click", function(){
+  paused = !paused; syncPause();
+  if (!paused) loop(); else if (raf) cancelAnimationFrame(raf);
+  if (paused) draw();
+});
+syncPause();
+
+var points = [];
+(function(){
+  var N = 900, golden = Math.PI * (3 - Math.sqrt(5));
+  for (var i = 0; i < N; i++){
+    var y = 1 - (i / (N - 1)) * 2;
+    var r = Math.sqrt(Math.max(0, 1 - y * y));
+    var t = golden * i;
+    points.push({ x:Math.cos(t) * r, y:y, z:Math.sin(t) * r });
+  }
+})();
+function sizeCanvas(){
+  var box = canvas.parentElement.getBoundingClientRect();
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.max(1, Math.round(box.width * dpr));
+  canvas.height = Math.max(1, Math.round(box.height * dpr));
+}
+function draw(){
+  var W = canvas.width, H = canvas.height;
+  if (!W || !H) return;
+  ctx.clearRect(0, 0, W, H);
+  var cx = W / 2, cy = H / 2;
+  var R = Math.min(W, H) * 0.36;
+  var tilt = 0.42;
+  var cosA = Math.cos(angle), sinA = Math.sin(angle);
+  var cosT = Math.cos(tilt), sinT = Math.sin(tilt);
+
+  /* orbit rings */
+  [[1.28, -0.5, 0.32], [1.42, 0.35, 0.5], [1.18, 0.9, 0.22]].forEach(function(o){
+    ctx.beginPath();
+    for (var s = 0; s <= 90; s++){
+      var t = (s / 90) * Math.PI * 2;
+      var x = Math.cos(t) * R * o[0], y = Math.sin(t) * R * o[0] * o[2];
+      var rx = x * Math.cos(o[1]) - y * Math.sin(o[1]);
+      var ry = x * Math.sin(o[1]) + y * Math.cos(o[1]);
+      if (s === 0) ctx.moveTo(cx + rx, cy + ry); else ctx.lineTo(cx + rx, cy + ry);
+    }
+    ctx.strokeStyle = "rgba(167,243,192,0.35)";
+    ctx.lineWidth = Math.max(1, W / 900);
+    ctx.stroke();
+  });
+
+  /* dotted sphere */
+  var sorted = points.map(function(p){
+    var x = p.x * cosA + p.z * sinA;
+    var z = -p.x * sinA + p.z * cosA;
+    var y = p.y * cosT - z * sinT;
+    var z2 = p.y * sinT + z * cosT;
+    return { sx:cx + x * R, sy:cy + y * R, z:z2 };
+  }).sort(function(a, b){ return a.z - b.z; });
+  sorted.forEach(function(p){
+    var depth = (p.z + 1) / 2;
+    var rad = (0.7 + depth * 1.5) * (W / 640);
+    ctx.beginPath();
+    ctx.arc(p.sx, p.sy, Math.max(0.6, rad), 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(190,245,210," + (0.14 + depth * 0.72).toFixed(3) + ")";
+    ctx.fill();
+  });
+
+  /* ground dots */
+  ctx.fillStyle = "rgba(167,243,192,0.30)";
+  var gy = cy + R * 1.34;
+  for (var gx = cx - R * 1.35; gx < cx + R * 1.35; gx += W / 64){
+    for (var row = 0; row < 3; row++){
+      var fade = 1 - Math.abs(gx - cx) / (R * 1.4);
+      ctx.globalAlpha = Math.max(0, fade) * (0.5 - row * 0.14);
+      ctx.beginPath();
+      ctx.arc(gx + (row % 2) * 6, gy + row * (H / 46), Math.max(0.7, W / 700), 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+  ctx.globalAlpha = 1;
+}
+function loop(){
+  if (paused) return;
+  angle += 0.0035;
+  draw();
+  raf = requestAnimationFrame(loop);
+}
+sizeCanvas();
+draw();
+if (!paused) loop();
+var resizeTimer = null;
+window.addEventListener("resize", function(){
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(function(){ sizeCanvas(); draw(); }, 120);
+});
+document.addEventListener("visibilitychange", function(){
+  if (document.hidden){ if (raf) cancelAnimationFrame(raf); }
+  else if (!paused) loop();
+});
+</script>
+</body>
+</html>
